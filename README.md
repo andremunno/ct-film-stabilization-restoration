@@ -57,7 +57,7 @@ moves. TV-L1 cleans better than RAFT here; in what they alter the two are close,
 ([why](docs/roll_results.md)), and there we recommend RAFT.
 
 **On the CT roll of PSI** flowlock reduces the drift of the background from 36-37 px to 1-2 px. All its results, with the choice of the optical flow for the
-restoration and what the restoration erases: [docs/roll_results.md](docs/roll_results.md) and the report.
+restoration and what the restoration erases: [docs/roll_results.md](docs/roll_results.md).
 
 ## Setup
 
@@ -79,7 +79,7 @@ NVIDIA GPU and its own environment ([docs/restoration.md](docs/restoration.md)).
 
 ## Data and weights
 
-The CT roll comes from PSI and is not in this repository, nor are frames of it. Repeating the results of the report on it needs two files
+The CT roll comes from PSI and is not in this repository, nor are frames of it. Repeating our results on it needs two files
 from the PSI team:
 
 | File | Content |
@@ -172,3 +172,7 @@ flow, reliable = pair["flow"], pair["reliable"]  # (dy, dx) in full-resolution p
   simulated roll. The public film comes from the examples of **DeepRemaster** (Iizuka and Simo-Serra, SIGGRAPH Asia 2019). They are downloaded, not copied here.
 
 The code is under the [MIT license](LICENSE).
+
+## AI tools
+
+We used Claude (Anthropic) to write, refactor and document a large part of this code. We checked it, ran the experiments and take responsibility for it.

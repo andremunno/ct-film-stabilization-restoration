@@ -1,6 +1,6 @@
 # Results on the CT roll of PSI (228 frames)
 
-These are the results of the report. The film belongs to PSI and cannot be published, so they can be repeated only with the data of PSI
+These are our results on the CT roll. The film belongs to PSI and cannot be published, so they can be repeated only with the data of PSI
 (commands at the end of this page). What anybody can repeat is in the [README](../README.md). There is no clean or perfectly still version of
 this film, so the tables are no-reference measurements.
 
