@@ -12,7 +12,7 @@ then the mask is dilated to cover outlines and the background they uncover.
 
 Why each condition:
 
-* **dark**: the characters are black ink on a light background; the printed
+* **dark**: the characters are black on a light background; the printed
   border and the frame lines are dark too, but they do not change.
 * **large**: removes dust, scratches and small dark details of the set.
 * **changes after global motion compensation**: the global shift between the
@@ -59,7 +59,7 @@ from vunroll.flow.patch_ncc import median_shift
 @dataclass
 class CharacterMaskParams:
     smooth: float = 3.0  # px, Gaussian smoothing before thresholding
-    dark: float = 0.20  # intensity below which a pixel is "dark" (ink ~0.05-0.15)
+    dark: float = 0.20  # intensity below which a pixel is "dark" (the characters: ~0.05-0.15)
     min_area: int = 1500  # px², smallest dark region considered
     change: float = 0.15  # |ΔI| (smoothed) counted as "changed"
     min_disp: float = 2.5  # px, changed area / perimeter to call a region moving

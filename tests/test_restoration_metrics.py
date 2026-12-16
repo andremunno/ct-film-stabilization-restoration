@@ -38,22 +38,22 @@ def test_flicker_is_the_change_of_mean_level():
     assert np.allclose(shot_metrics(x, x)["flicker"], [0, 0, 4, 4], atol=1e-3)
 
 
-def test_faded_moving_ink_is_counted_and_still_ink_is_not():
+def test_faded_moving_black_is_counted_and_still_black_is_not():
     x = clip(3, level=160.0)
     x[:, 30:50, 70:90] = 20  # still character
     for k in range(3):
         x[k, 70:90, 70 + 5 * k : 80 + 5 * k] = 20  # moving one
     faded = x.copy()
     faded[1, 70:90, 75:85] = 110
-    assert shot_metrics(x, x)["ink_faded"] == [0]
+    assert shot_metrics(x, x)["black_faded"] == [0]
     m = shot_metrics(x, faded)
-    assert m["moving_ink"][0] > 100 and m["ink_faded"][0] > 0.8 * m["moving_ink"][0]
+    assert m["moving_black"][0] > 100 and m["black_faded"][0] > 0.8 * m["moving_black"][0]
     faded = x.copy()
     faded[1, 30:50, 70:90] = 110
-    assert shot_metrics(x, faded)["ink_faded"] == [0]
+    assert shot_metrics(x, faded)["black_faded"] == [0]
 
 
-def test_flicker_correction_is_not_faded_ink():
+def test_flicker_correction_is_not_faded_black():
     x = clip(5, level=160.0)
     x[:, 30:60, 70:100] = 60  # still dark object
     clean = x.copy()
@@ -61,4 +61,4 @@ def test_flicker_correction_is_not_faded_ink():
     x[1:4:2, 30:60, 100:110] = 160
     x[2, 30:60, 100:110] = 40
     clean[2, 30:60, 100:110] = 160
-    assert shot_metrics(x, clean)["moving_ink"][1] == 0
+    assert shot_metrics(x, clean)["moving_black"][1] == 0

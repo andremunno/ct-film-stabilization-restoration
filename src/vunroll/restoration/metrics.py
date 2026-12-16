@@ -16,11 +16,11 @@ Per shot (lists of values):
                  (it also rises with leftover grain, so higher is not always better)
   level          mean grey level
 These five look at still pixels or whole frames, so they miss what happens to moving characters:
-  moving_ink     number of pixels of drawn ink that moves: black in the input (< 50 after a 5 x 5
+  moving_black   number of black pixels that move: black in the input (< 50 after a 5 x 5
                  median, which excludes specks) and bright (> 120) in an adjacent frame. Pixels whose
                  exposure is off by more than 25 % (``exposure``) are left out: some frames of the film
                  are darker, and there a network that corrects the flicker brightens still objects
-  ink_faded      number of them that the network brightens by more than 50 levels
+  black_faded    number of them that the network brightens by more than 50 levels
 The first two and the last two need both neighbours in the shot: 222 values on the 228-frame, 3-shot Mickey roll.
 """
 
@@ -30,9 +30,9 @@ import numpy as np
 STILL = 10.0  # grey levels; the grain of the roll is about 6.5
 DEFECT = 25.0
 PICTURE = np.s_[30:-30, 40:-57]  # rows, columns; the film edge is wider on the right
-INK, NO_INK, FADED = 50.0, 120.0, 50.0
+BLACK, NOT_BLACK, FADED = 50.0, 120.0, 50.0
 FLICKER = 1.25  # exposure change
-INK_BORDER, INK_SIDE = 20, 60  # top/bottom and side margins; the film edge is black and not drawn
+BORDER, SIDE = 20, 60  # top/bottom and side margins; the film edge is black and not drawn
 METRICS = ("defects_left", "static_change", "flicker", "sharpness", "level")
 
 
@@ -57,12 +57,12 @@ def exposure(inputs, cell=8, window=13):
     return result
 
 
-def faded_ink(before, frame, after, output, light):
-    """(moving ink pixels, how many of them the output turns grey) of one frame; ``light``: exposure."""
+def faded_black(before, frame, after, output, light):
+    """(moving black pixels, how many of them the output turns grey) of one frame; ``light``: exposure."""
     before, frame, after, output = (cv2.medianBlur(x, 5) for x in (before, frame, after, output))
     inner = np.zeros(frame.shape, bool)
-    inner[INK_BORDER:-INK_BORDER, INK_SIDE:-INK_SIDE] = True
-    moving = inner & (frame < INK) & ((before > NO_INK) | (after > NO_INK))
+    inner[BORDER:-BORDER, SIDE:-SIDE] = True
+    moving = inner & (frame < BLACK) & ((before > NOT_BLACK) | (after > NOT_BLACK))
     moving &= np.abs(np.log(light)) < np.log(FLICKER)
     return int(moving.sum()), int((moving & (output - frame > FADED)).sum())
 
@@ -71,7 +71,7 @@ def shot_metrics(inputs, outputs):
     """Per-frame metrics of one shot; ``inputs`` and ``outputs`` are float32 stacks (n, h, w)."""
     inner = np.zeros(inputs[0].shape, bool)
     inner[PICTURE] = True
-    result = {m: [] for m in (*METRICS, "moving_ink", "ink_faded")}
+    result = {m: [] for m in (*METRICS, "moving_black", "black_faded")}
     light = exposure(inputs)
     for k in range(len(outputs)):
         out = outputs[k]
@@ -86,8 +86,8 @@ def shot_metrics(inputs, outputs):
             result["static_change"].append(
                 float(np.abs(out - after)[still].mean()) if still.any() else np.nan
             )
-            ink, count = faded_ink(inputs[k - 1], inputs[k], inputs[k + 1], out, light[k])
-            result["moving_ink"].append(ink)
-            result["ink_faded"].append(count)
+            black, count = faded_black(inputs[k - 1], inputs[k], inputs[k + 1], out, light[k])
+            result["moving_black"].append(black)
+            result["black_faded"].append(count)
     result["flicker"] = [abs(a - b) for a, b in zip(result["level"], result["level"][1:])]
     return result

@@ -125,10 +125,10 @@ Result (roll, 228 frames; table in [roll_results.md](roll_results.md), all numbe
   frames 49-54, where stars fly off: RAFT keeps them, TV-L1 erases them, and a drawing that lasts one frame counts as a defect.
   Without these frames the means are 0.383 and 0.379 (90k), 0.332 and 0.330 (RAFT fine-tuning). With the film edge included, as we measured
   until 15 Dec, TV-L1 seemed 13-15 % better: about 70 % of that difference was outside the picture.
-- *Flow at inference, moving characters: RAFT.* TV-L1 fades 16 % of the moving ink, against 6 % with RAFT (p < 1e-5; `ink_faded` in
+- *Flow at inference, moving characters: RAFT.* TV-L1 fades 16 % of the moving black, against 6 % with RAFT (p < 1e-5; `black_faded` in
   `roll_metrics.py`), and erases a drawn star that RAFT keeps (`roll_marks.py`). The TV-L1 fine-tuning behaves in the same way (7.0 against 3.8 %).
 - *Flow in training: a trade-off.* The RAFT fine-tuning leaves 11 % fewer defects than 90k (189 of 222 frames, p = 7e-25). The TV-L1
-  fine-tuning leaves 38 % more than the RAFT one (0.53 against 0.38 %, more in 213 of 222 frames), but with either flow it fades 40-55 % less ink than the RAFT one: probably it learned to trust the neighbouring frames less.
+  fine-tuning leaves 38 % more than the RAFT one (0.53 against 0.38 %, more in 213 of 222 frames), but with either flow it fades 40-55 % less moving black than the RAFT one: probably it learned to trust the neighbouring frames less.
 
 We recommend RAFT at inference; the choice of the network is between a cleaner picture (RAFT fine-tuning) and the
 fewest losses (TV-L1 fine-tuning). What the latter does to the stars and the action lines was not checked with RAFT at inference.
@@ -175,7 +175,7 @@ model that removes every mark). Add a model later with `RUNS="RNN_Swin_4_ft_raft
 
 Result: on the benchmark nothing changes (contrast of decoys kept 0.86 with and without them in training, defects
 removed 0.87 against 0.89): it has only thin marks on natural video. On the roll, with TV-L1 at inference, the decoys
-reduce the moving ink that fades from 15.7 to 8.7 % (p = 7e-22) and bring back part of a drawn star (contrast kept at
+reduce the moving black that fades from 15.7 to 8.7 % (p = 7e-22) and bring back part of a drawn star (contrast kept at
 frame 47: 0.35 against 0.04), and leave 16 % more defects (0.41 against 0.36 %).
 
 ## Limits to keep in mind
@@ -198,8 +198,8 @@ frame 47: 0.35 against 0.04), and leave 16 % more defects (0.41 against 0.36 %).
   and some drawing is lost.
 - **Stars and action lines** that disappear are in the optical scan: they are drawings, not dust. That restoration erases what moves fast is
   known as a failure on "pathological motion" (Rares et al. 2001; Corrigan, Harte and Kokaram 2008).
-- **Moving black turns grey** (nose, ears, feet; sometimes only on one side, like a halo). It happens mostly to ink that is in neither
-  neighbouring frame at that place: 19 % of it fades with RAFT and 46-51 % with TV-L1, against 4-5 and 13 % of the other ink. It looks like an average of the ink with the paper seen in the
+- **Moving black turns grey** (nose, ears, feet; sometimes only on one side, like a halo). It happens mostly to black areas that are in neither
+  neighbouring frame at that place: 19 % of them fade with RAFT and 46-51 % with TV-L1, against 4-5 and 13 % of the other moving black. It looks like an average of the black with the light background seen in the
   neighbours; we did not look inside the network.
 - **The picture looks brighter**, but its mean level is the same (142.2 in the input, 142.7 with 90k, 137.7 with the RAFT
   fine-tuning). What changes: (1) frames that the film's flicker made darker are lifted, the darkest from 62 to 78-79 % of the

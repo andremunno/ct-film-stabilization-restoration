@@ -14,7 +14,7 @@
    "flicker": 2.2299,
    "sharpness": 514.4021,
    "level": 142.6877,
-   "ink_faded_pct": 5.75
+   "black_faded_pct": 5.75
   },
   "90k_tvl1": {
    "defects_left": 0.403,
@@ -22,7 +22,7 @@
    "flicker": 2.1522,
    "sharpness": 475.1821,
    "level": 142.7858,
-   "ink_faded_pct": 16.14
+   "black_faded_pct": 16.14
   },
   "ft_raft_raft": {
    "defects_left": 0.3841,
@@ -30,7 +30,7 @@
    "flicker": 1.9053,
    "sharpness": 509.9478,
    "level": 137.723,
-   "ink_faded_pct": 6.44
+   "black_faded_pct": 6.44
   },
   "ft_raft_tvl1": {
    "defects_left": 0.356,
@@ -38,7 +38,7 @@
    "flicker": 1.8357,
    "sharpness": 493.2192,
    "level": 137.887,
-   "ink_faded_pct": 15.68
+   "black_faded_pct": 15.68
   },
   "ft_tvl1_raft": {
    "defects_left": 0.529,
@@ -46,7 +46,7 @@
    "flicker": 2.059,
    "sharpness": 511,
    "level": 142.3,
-   "ink_faded_pct": 3.83
+   "black_faded_pct": 3.83
   },
   "ft_tvl1_tvl1": {
    "defects_left": 0.5204,
@@ -54,7 +54,7 @@
    "flicker": 2.0369,
    "sharpness": 511.8333,
    "level": 142.0596,
-   "ink_faded_pct": 7.05
+   "black_faded_pct": 7.05
   },
   "ft_decoys_tvl1": {
    "defects_left": 0.4127,
@@ -62,7 +62,7 @@
    "flicker": 2.0615,
    "sharpness": 452.6264,
    "level": 135.2883,
-   "ink_faded_pct": 8.75
+   "black_faded_pct": 8.75
   }
  },
  "comparisons": {
@@ -334,15 +334,15 @@
    0.38
   ]
  },
- "ink_faded_tests": {
-  "description": "paired Wilcoxon on the faded share, 180 frames with at least 200 px of moving ink; pixels whose exposure is off by more than 25 % are left out (corrected on 15 Dec: before, dark frames counted as faded ink)",
+ "black_faded_tests": {
+  "description": "paired Wilcoxon on the faded share, 180 frames with at least 200 px of moving black; pixels whose exposure is off by more than 25 % are left out (corrected on 15 Dec: before, dark frames counted as faded black)",
   "90k_raft:90k_tvl1": 2.9e-08,
   "ft_raft_raft:ft_raft_tvl1": 1.6e-06,
   "ft_tvl1_tvl1:ft_raft_tvl1": 2.1e-15,
   "ft_decoys_tvl1:ft_raft_tvl1": 7.2e-22
  },
- "ink_faded_by_support": {
-  "description": "% of moving ink faded: ink that is in neither neighbouring frame at that place / in one of them",
+ "black_faded_by_support": {
+  "description": "% of moving black faded: black pixels that are in neither neighbouring frame at that place / in one of them",
   "90k_raft": [
    19.2,
    4.4

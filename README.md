@@ -53,7 +53,7 @@ damage, and among those of the moving bird:
 *Network fine-tuned with RAFT. On the still parts the damage goes; on the moving head some stays. Big Buck Bunny, (c) 2008 Blender Foundation, CC BY 3.0.*
 
 Every network removes 84-92 % of damage that it never saw in training: 94-98 % on the still parts, but only 53-65 % on the moving bird. Every one also alters what
-moves. TV-L1 cleans better than RAFT here; in what they alter the two are close, because the bird is soft and grey. On the line drawings of the CT roll, with fast black ink, TV-L1 erases far more
+moves. TV-L1 cleans better than RAFT here; in what they alter the two are close, because the bird is soft and grey. On the line drawings of the CT roll, where black areas move fast, TV-L1 erases far more
 ([why](docs/roll_results.md)), and there we recommend RAFT.
 
 **On the CT roll of PSI** flowlock reduces the drift of the background from 36-37 px to 1-2 px. All its results, with the choice of the optical flow for the

@@ -62,8 +62,8 @@ it should be left out, so `export` uses step 3. That vid.stab fails was checked 
 - **Flow at inference.** TV-L1 leaves less damage than RAFT with all three networks (in 95, 96 and 107 of 119 frames, p < 1e-12), on the still
   parts (p < 1e-12) and on the bird (p < 1e-4). It alters the bird about as much as RAFT: RAFT is
   better over all the pixels, but not frame by frame (TV-L1 is better in 63, 53 and 57 of 120 frames; p = 0.71, 0.02, 1.0). On the CT roll the defects of the still background
-  are equal and the moving ink is very different (6 against 16 %). Two differences: there the clean film is unknown and the defects are estimated from the neighbouring frames, and
-  the characters are fast black ink on white, while the bird is grey and soft.
+  are equal and the moving black is very different (6 against 16 %). Two differences: there the clean film is unknown and the defects are estimated from the neighbouring frames, and
+  the characters are black on white and move fast, while the bird is grey and soft.
 - **Network.** The trade-off of the CT roll is the same: fine-tuning with RAFT removes more damage than 90k (113 of 119 frames, p = 2e-20) and than
   fine-tuning with TV-L1 (114 of 119, p = 7e-21), which alters less of what moves (113 of 120 frames, p = 5e-19).
 - **Cost.** All the networks alter what moves more than the input does (4.5-6.8 against 1.8 %).

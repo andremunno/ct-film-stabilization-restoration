@@ -6,9 +6,9 @@
 
 --input: the frames the network saw (prepare_mambaofr.py), <shot>/frames/NNNNNNNN.png.
 --results: name=folder written by run_mambaofr.py, <shot>/NNNNNNNN.png.
-"ink faded" is the share of moving ink that fades, over the whole roll.
---compare a:b: paired Wilcoxon signed-rank test on the per-frame values of every metric (ink: frames
-with at least 200 px of moving ink).
+"black faded" is the share of moving black that fades, over the whole roll.
+--compare a:b: paired Wilcoxon signed-rank test on the per-frame values of every metric (black_faded:
+frames with at least 200 px of moving black).
 """
 
 import argparse
@@ -21,8 +21,8 @@ from scipy.stats import wilcoxon
 
 from vunroll.restoration.metrics import METRICS, shot_metrics
 
-INK = "ink_faded"
-MIN_INK = 200  # pixels
+FADED = "black_faded"
+MIN_BLACK = 200  # pixels
 
 
 def read(folder, names):
@@ -52,7 +52,7 @@ def main():
     ap.add_argument("--out")
     args = ap.parse_args()
     folders = dict(r.split("=", 1) for r in args.results)
-    values = {name: {m: [] for m in (*METRICS, "moving_ink", INK)} for name in ("input", *folders)}
+    values = {name: {m: [] for m in (*METRICS, "moving_black", FADED)} for name in ("input", *folders)}
     for shot in sorted(p for p in Path(args.input).iterdir() if p.is_dir()):
         names = sorted(p.name for p in (shot / "frames").glob("*.png"))
         inputs = read(shot / "frames", names)
@@ -64,20 +64,21 @@ def main():
     summary = {}
     for name, v in values.items():
         summary[name] = {m: float(np.mean(v[m])) for m in METRICS}
-        summary[name]["ink_faded_pct"] = 100 * sum(v[INK]) / max(sum(v["moving_ink"]), 1)
+        summary[name]["black_faded_pct"] = 100 * sum(v[FADED]) / max(sum(v["moving_black"]), 1)
     width = max(map(len, summary))
-    print(" " * width, *(f"{m:>13}" for m in (*METRICS, "ink_faded_pct")))
+    print(" " * width, *(f"{m:>15}" for m in (*METRICS, "black_faded_pct")))
     for name, row in summary.items():
-        print(f"{name:>{width}}", *(f"{row[m]:13.3f}" for m in row))
+        print(f"{name:>{width}}", *(f"{row[m]:15.3f}" for m in row))
     tests = {}
     for pair in args.compare:
         a, b = pair.split(":")
         tests[pair] = {m: compare(values[a][m], values[b][m]) for m in METRICS}
-        ink = np.array(values[a]["moving_ink"])
-        fractions = [np.array(values[x][INK])[ink >= MIN_INK] / ink[ink >= MIN_INK] for x in (a, b)]
+        black = np.array(values[a]["moving_black"])
+        enough = black >= MIN_BLACK
+        fractions = [np.array(values[x][FADED])[enough] / black[enough] for x in (a, b)]
         if len(fractions[0]):
-            tests[pair][INK] = compare(*fractions)
-        for m in (k for k in ("defects_left", "static_change", "flicker", INK) if k in tests[pair]):
+            tests[pair][FADED] = compare(*fractions)
+        for m in (k for k in ("defects_left", "static_change", "flicker", FADED) if k in tests[pair]):
             t = tests[pair][m]
             print(
                 f"{a} vs {b}, {m}: lower in {t['lower_in']}/{t['frames']} frames, p = {t['wilcoxon_p']:.1e}"

@@ -21,13 +21,13 @@ numbers: [stabilization_ablation.json](stabilization_ablation.json).
 The method in one page: [src/vunroll/stabilization/README.md](../src/vunroll/stabilization/README.md). On an unsteady public film it reduces the
 motion of the background from 19.6 to 0.9 px ([details](stabilization.md#a-public-film)).
 
-**Restoration.** Network and flow used at inference; lower is better. "Moving ink faded" is the share of the black
-ink of moving characters that the network turns grey; the other columns are measured inside the picture (without the film
+**Restoration.** Network and flow used at inference; lower is better. "Moving black faded" is the share of the black
+areas of moving characters that the network turns grey; the other columns are measured inside the picture (without the film
 edge) and only see still pixels or whole frames.
 Details: [docs/restoration.md](restoration.md), all numbers and tests:
 [restoration_metrics.json](restoration_metrics.json).
 
-| Network | Flow at inference | Defects left (%) | Change between frames | Flicker | Moving ink faded (%) |
+| Network | Flow at inference | Defects left (%) | Change between frames | Flicker | Moving black faded (%) |
 |---|---|---|---|---|---|
 | Input (stabilized, not restored) | - | 5.74 | 8.74 | 7.82 | - |
 | MambaOFR, authors' recipe (90k iterations) | RAFT | 0.43 | 2.99 | 2.23 | 5.8 |
@@ -40,10 +40,10 @@ Details: [docs/restoration.md](restoration.md), all numbers and tests:
 
 At inference RAFT is the better flow: on the still background the two score almost the same, and TV-L1 fades 1.8 to 2.8 times as much of the moving
 characters. Its slightly lower mean of defects comes from six frames (49-54) with flying stars, which RAFT keeps, TV-L1 erases and the metric
-counts as defects. In training there is a trade-off: the network fine-tuned with TV-L1 leaves more defects and fades less ink. We recommend RAFT at inference, with the network
+counts as defects. In training there is a trade-off: the network fine-tuned with TV-L1 leaves more defects and fades less of the moving black. We recommend RAFT at inference, with the network
 fine-tuned with RAFT for a cleaner picture, or the one fine-tuned with TV-L1 where losing a drawing is worse than leaving some dust.
 Known costs, checked against an optical scan of the same film ([details](restoration.md#what-restoration-changes-against-the-optical-scan)): drawn stars
-and action lines can disappear, ink that moves fast can turn grey, and faint background drawing loses about 10 % of its contrast.
+and action lines can disappear, black areas that move fast can turn grey, and faint background drawing loses about 10 % of its contrast.
 
 ## Commands
 

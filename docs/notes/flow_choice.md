@@ -234,7 +234,7 @@ Reduced models (held-out AUSE, EPE / dy / dx):
 
 ## Character mask (`vunroll.flow.masks`)
 
-Rule: large dark regions (ink, < 0.20) in either frame that move relative to
+Rule: large dark regions (intensity < 0.20) in either frame that move relative to
 the background. The global background shift (median patch NCC) is removed
 first; a region is kept if changed area / perimeter ≥ 2.5 px (an apparent
 displacement, independent of the region's size); regions lying mostly in the
