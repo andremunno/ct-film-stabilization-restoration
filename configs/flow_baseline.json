@@ -1,0 +1,64 @@
+{
+ "description": "Frozen classical optical-flow baseline (12 Nov 2026). See docs/notes/flow_choice.md.",
+ "flow": {
+  "method": "tvl1",
+  "attachment": 5.0,
+  "tightness": 0.3,
+  "num_warp": 5,
+  "num_iter": 10,
+  "sigma": 2.0,
+  "structure_texture": true,
+  "st_weight": 0.2,
+  "scale": 0.5
+ },
+ "confidence": {
+  "indicators": [
+   "fb",
+   "residual",
+   "change",
+   "tensor_min"
+  ],
+  "rho": 6.0,
+  "model": "log(predicted |error| px + 1e-3) = bias + sum_k w_k * log(indicator_k + 1e-6)",
+  "fitted_on": "CT-realistic synthetic pairs from 12 frames spread over the roll (all valid pixels incl. moving silhouettes)",
+  "heldout_ause": {
+   "epe": 0.207,
+   "dy": 0.175,
+   "dx": 0.163
+  },
+  "weights": {
+   "dy": {
+    "bias": -1.7237,
+    "fb": 0.7764,
+    "residual": 0.9628,
+    "change": -0.2375,
+    "tensor_min": 1.087
+   },
+   "dx": {
+    "bias": -1.6277,
+    "fb": 0.8043,
+    "residual": 0.9809,
+    "change": -0.3069,
+    "tensor_min": 1.0178
+   },
+   "epe": {
+    "bias": -1.1181,
+    "fb": 0.7988,
+    "residual": 0.9752,
+    "change": -0.2846,
+    "tensor_min": 1.0817
+   }
+  }
+ },
+ "character_mask": {
+  "dark": 0.2,
+  "min_area": 1500,
+  "min_disp": 2.5,
+  "edge_band": 0.07,
+  "max_edge_frac": 0.5,
+  "dilate": 15,
+  "smooth": 3.0,
+  "change": 0.15,
+  "drift_sigma": 40.0
+ }
+}

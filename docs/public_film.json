@@ -1,0 +1,103 @@
+{
+ "unit": "px at 1060 x 740 (film enlarged 3 times)",
+ "native": {
+  "cuts_after": [
+   73
+  ],
+  "input": {
+   "trucks": {
+    "ground_rms": 19.57,
+    "matched": 0.97
+   }
+  },
+  "chained": {
+   "trucks": {
+    "ground_rms": 12.11,
+    "matched": 1.0
+   }
+  },
+  "path": {
+   "trucks": {
+    "ground_rms": 0.92,
+    "matched": 1.0
+   }
+  },
+  "full": {
+   "trucks": {
+    "ground_rms": 4.53,
+    "matched": 1.0
+   }
+  },
+  "vidstab_tripod": {
+   "trucks": {
+    "ground_rms": 25.72,
+    "matched": 0.97
+   }
+  },
+  "vidstab_static": {
+   "trucks": {
+    "ground_rms": 40.02,
+    "matched": 0.23
+   }
+  }
+ },
+ "shaken": {
+  "cuts_after": [
+   73
+  ],
+  "input": {
+   "sign": {
+    "true_rms": 19.94
+   },
+   "trucks": {
+    "ground_rms": 23.42,
+    "matched": 0.97
+   }
+  },
+  "chained": {
+   "sign": {
+    "true_rms": 6.36
+   },
+   "trucks": {
+    "ground_rms": 26.83,
+    "matched": 0.85
+   }
+  },
+  "path": {
+   "sign": {
+    "true_rms": 2.68
+   },
+   "trucks": {
+    "ground_rms": 3.13,
+    "matched": 1.0
+   }
+  },
+  "full": {
+   "sign": {
+    "true_rms": 1.88
+   },
+   "trucks": {
+    "ground_rms": 5.92,
+    "matched": 1.0
+   }
+  },
+  "vidstab_tripod": {
+   "sign": {
+    "true_rms": 12.71
+   },
+   "trucks": {
+    "ground_rms": 20.54,
+    "matched": 0.96
+   }
+  },
+  "vidstab_static": {
+   "sign": {
+    "true_rms": 3.02
+   },
+   "trucks": {
+    "ground_rms": 42.51,
+    "matched": 0.23
+   }
+  }
+ }
+}

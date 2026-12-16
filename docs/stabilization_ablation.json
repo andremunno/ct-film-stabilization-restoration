@@ -1,0 +1,78 @@
+{
+ "description": "experiments/stabilization_ablation.py on the restitched roll, Dec 2026 (px). drift: RMS / peak of the background against its shot reference. pairs: median motion left between consecutive frames; ncc_rejected: pairs whose patch-NCC affine is rejected (67 of 225, 38 evaluable).",
+ "drift": {
+  "raw": {
+   "0-129": [
+    36.35,
+    70.85
+   ],
+   "130-216": [
+    37.2,
+    68.02
+   ]
+  },
+  "ncc": {
+   "0-129": [
+    18.42,
+    32.73
+   ],
+   "130-216": [
+    16.06,
+    29.91
+   ]
+  },
+  "chained": {
+   "0-129": [
+    13.85,
+    23.92
+   ],
+   "130-216": [
+    8.03,
+    14.37
+   ]
+  },
+  "path": {
+   "0-129": [
+    1.55,
+    5.64
+   ],
+   "130-216": [
+    1.02,
+    1.95
+   ]
+  },
+  "full": {
+   "0-129": [
+    1.86,
+    3.79
+   ],
+   "130-216": [
+    0.98,
+    2.01
+   ]
+  }
+ },
+ "pairs": {
+  "all": {
+   "pairs": 174,
+   "raw": 6.26,
+   "ncc": 2.19,
+   "chained": 2.29,
+   "path": 2.47,
+   "full": 1.78
+  },
+  "ncc_rejected": {
+   "pairs": 38,
+   "raw": 8.55,
+   "ncc": 8.3,
+   "chained": 3.71,
+   "path": 3.99,
+   "full": 2.58
+  }
+ },
+ "full_vs_ncc": {
+  "lower_in": 133,
+  "pairs": 174,
+  "wilcoxon_p": 1e-14
+ }
+}

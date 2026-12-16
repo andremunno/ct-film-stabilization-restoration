@@ -1,0 +1,10 @@
+{
+  "lags": [1, 4, 8],
+  "enabled_scene_starts": [0, 130],
+  "downsample": 2,
+  "ncc": {"patch_size":48,"search_radius":32,"step":32,"sigma":2.0,"min_patches":10,"ransac_threshold":2.5,"min_inlier_fraction":0.4,"min_span_fraction":0.2,"max_linear_deviation":0.1,"max_corner_displacement":64.0},
+  "max_edge_angle_deg": 2.0,
+  "minimum_covered_fraction": 0.5,
+  "trend": {"smoothness":100.0,"huber_deg":0.15,"max_angle_deg":1.5,"max_step_deg":0.05},
+  "validation_lag": 16
+}

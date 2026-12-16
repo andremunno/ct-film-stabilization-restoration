@@ -1,0 +1,28 @@
+# data never goes in git
+data/
+*.npy
+*.npz
+*.h5
+*.nii.gz
+*.tif
+*.tiff
+*.mp4
+*.gif
+results/
+work/
+checkpoints/
+*.pth
+*.pt
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.ipynb_checkpoints/
+
+# os / editors
+.DS_Store
+.vscode/
+.idea/
+*.so

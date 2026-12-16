@@ -1,0 +1,51 @@
+{
+ "description": "Fixed benchmark for optical flow on the Mickey roll. One synthetic pair per frame and scenario, fully determined by (frame, scenario, seed) with vunroll.synthetic.warps.make_pair; regenerate instead of storing pairs. Real-pair metric: agreement with patch NCC at the same locations.",
+ "scene_cuts_after": [
+  129,
+  199,
+  216
+ ],
+ "groups": {
+  "adapt": {
+   "frames": [
+    0,
+    129
+   ],
+   "use": "adapting learned methods (RAFT); never report test numbers here"
+  },
+  "test": {
+   "frames": [
+    130,
+    199
+   ],
+   "use": "held-out scene for all reported comparisons"
+  },
+  "dark": {
+   "frames": [
+    200,
+    227
+   ],
+   "use": "iris-out and title card on dark background; reported separately (character mask fails)"
+  }
+ },
+ "scenarios": {
+  "ct_noise": {
+   "n_bands": 2,
+   "clean_sigma": 1.5,
+   "noise_std": 0.027
+  },
+  "ct_realistic": {
+   "n_bands": 2,
+   "n_silhouettes": 3,
+   "clean_sigma": 1.5,
+   "noise_std": 0.027
+  }
+ },
+ "seed": "100000 + 10 * frame + scenario_index",
+ "metrics": [
+  "bg_epe_mean",
+  "bg_outliers_1px",
+  "objects_epe_mean",
+  "seconds"
+ ]
+}

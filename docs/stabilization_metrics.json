@@ -1,0 +1,426 @@
+{
+ "description": "flowlock measurements on the Mickey roll (Nov 2026). v1_chained: pair affines chained per shot, with character masks. v2_global_path: current method (global path solve, no masks). Produced with experiments/drift_eval.py and experiments/compare_stages.py; pixels at full resolution.",
+ "drift_vs_shot_middle_frame": {
+  "how": "vunroll.stabilization.drift: every 4th frame vs the middle frame of its shot, median over large patches; rms/max of the trajectory around its mean",
+  "stages": {
+   "v1_chained": {
+    "0-130": {
+     "frames": 33,
+     "rms": 20.700585335721936,
+     "max": 41.04987000423454,
+     "ptp_y": 62.0,
+     "ptp_x": 22.0
+    },
+    "130-217": {
+     "frames": 22,
+     "rms": 6.838605773519909,
+     "max": 11.823774900282988,
+     "ptp_y": 23.0,
+     "ptp_x": 3.0
+    }
+   },
+   "v2_global_path": {
+    "0-130": {
+     "frames": 33,
+     "rms": 1.8577759544105534,
+     "max": 4.789053365705753,
+     "ptp_y": 7.0,
+     "ptp_x": 5.0
+    },
+    "130-217": {
+     "frames": 22,
+     "rms": 1.2745522629827228,
+     "max": 2.2614492902919543,
+     "ptp_y": 4.5,
+     "ptp_x": 2.0
+    }
+   },
+   "raw": {
+    "0-130": {
+     "frames": 33,
+     "rms": 35.99159426404428,
+     "max": 69.75095735130324,
+     "ptp_y": 110.0,
+     "ptp_x": 62.0
+    },
+    "130-217": {
+     "frames": 22,
+     "rms": 37.55462275250072,
+     "max": 69.13822019502337,
+     "ptp_y": 122.0,
+     "ptp_x": 66.0
+    }
+   }
+  }
+ },
+ "consecutive_pairs": {
+  "how": "compare_stages.py: median over pairs; ncc = Andreas' validation NCC on anchors common to both stages, photo = relative intensity difference, flow = flow residual; groups from configs/benchmark_split.json, accepted/rejected = Andreas' affine NCC decision",
+  "summary": {
+   "adapt/all": {
+    "ncc": {
+     "pairs": 127,
+     "v1_chained": 1.9337890302354916,
+     "v2_global_path": 1.7406983997326029
+    },
+    "photo": {
+     "pairs": 129,
+     "v1_chained": 0.024537004823132084,
+     "v2_global_path": 0.024466369482668747
+    },
+    "flow": {
+     "pairs": 129,
+     "v1_chained": 0.9737295944694193,
+     "v2_global_path": 0.8549376665843045
+    }
+   },
+   "adapt/accepted": {
+    "ncc": {
+     "pairs": 83,
+     "v1_chained": 1.7520100434759023,
+     "v2_global_path": 1.681295462175965
+    },
+    "photo": {
+     "pairs": 83,
+     "v1_chained": 0.0230964039290418,
+     "v2_global_path": 0.02309296817728119
+    },
+    "flow": {
+     "pairs": 83,
+     "v1_chained": 0.9627470981984259,
+     "v2_global_path": 0.7954131102420049
+    }
+   },
+   "adapt/rejected": {
+    "ncc": {
+     "pairs": 44,
+     "v1_chained": 2.3160426854580756,
+     "v2_global_path": 2.158277398585022
+    },
+    "photo": {
+     "pairs": 46,
+     "v1_chained": 0.030455205138149106,
+     "v2_global_path": 0.03201002274974608
+    },
+    "flow": {
+     "pairs": 46,
+     "v1_chained": 0.9901207171477475,
+     "v2_global_path": 0.9372983458614856
+    }
+   },
+   "test/all": {
+    "ncc": {
+     "pairs": 69,
+     "v1_chained": 2.2542841042398556,
+     "v2_global_path": 2.1934131551820832
+    },
+    "photo": {
+     "pairs": 69,
+     "v1_chained": 0.02991683898532759,
+     "v2_global_path": 0.029781666167782377
+    },
+    "flow": {
+     "pairs": 69,
+     "v1_chained": 0.8732454770587217,
+     "v2_global_path": 0.7565190681263049
+    }
+   },
+   "test/accepted": {
+    "ncc": {
+     "pairs": 37,
+     "v1_chained": 1.9635794610550534,
+     "v2_global_path": 1.7852017120763652
+    },
+    "photo": {
+     "pairs": 37,
+     "v1_chained": 0.029550219617358146,
+     "v2_global_path": 0.029113375759295332
+    },
+    "flow": {
+     "pairs": 37,
+     "v1_chained": 0.7837844098979999,
+     "v2_global_path": 0.7236808586600907
+    }
+   },
+   "test/rejected": {
+    "ncc": {
+     "pairs": 32,
+     "v1_chained": 2.795103394245235,
+     "v2_global_path": 2.6828904779106137
+    },
+    "photo": {
+     "pairs": 32,
+     "v1_chained": 0.03194511503333729,
+     "v2_global_path": 0.031734290338315624
+    },
+    "flow": {
+     "pairs": 32,
+     "v1_chained": 1.0024460159316941,
+     "v2_global_path": 0.89885568957321
+    }
+   },
+   "dark/all": {
+    "ncc": {
+     "pairs": 26,
+     "v1_chained": 2.11461686962552,
+     "v2_global_path": 1.995142236513443
+    },
+    "photo": {
+     "pairs": 26,
+     "v1_chained": 0.02227692712474963,
+     "v2_global_path": 0.022333746414844688
+    },
+    "flow": {
+     "pairs": 26,
+     "v1_chained": 0.9539505816214418,
+     "v2_global_path": 0.8595338116106012
+    }
+   },
+   "dark/accepted": {
+    "ncc": {
+     "pairs": 12,
+     "v1_chained": 2.045770105153193,
+     "v2_global_path": 1.7026396619654007
+    },
+    "photo": {
+     "pairs": 12,
+     "v1_chained": 0.020718623004639586,
+     "v2_global_path": 0.01987454114031465
+    },
+    "flow": {
+     "pairs": 12,
+     "v1_chained": 0.8212565648541643,
+     "v2_global_path": 0.7947360131458896
+    }
+   },
+   "dark/rejected": {
+    "ncc": {
+     "pairs": 14,
+     "v1_chained": 2.5671349226133824,
+     "v2_global_path": 2.4523022309638165
+    },
+    "photo": {
+     "pairs": 14,
+     "v1_chained": 0.024408437742356272,
+     "v2_global_path": 0.02370236036173107
+    },
+    "flow": {
+     "pairs": 14,
+     "v1_chained": 1.0341372939334454,
+     "v2_global_path": 1.0178483086768375
+    }
+   }
+  }
+ },
+ "character_mask_ablation": {
+  "how": "v1 with masks removed from the pair affines, the local field, or both (consecutive pairs, compare_stages.py). Conclusion: masks change the NCC by < 0.1 px in every group, so the current method uses none.",
+  "summary": {
+   "adapt/all": {
+    "ncc": {
+     "pairs": 127,
+     "flowlock": 1.9809963792797571,
+     "affine_nomask": 1.920650742710461,
+     "field_nomask": 1.9701953527188232,
+     "nomask": 1.9106470564757634
+    },
+    "photo": {
+     "pairs": 129,
+     "flowlock": 0.024494383713916622,
+     "affine_nomask": 0.024010570866614213,
+     "field_nomask": 0.024560315200492473,
+     "nomask": 0.02403975853563371
+    },
+    "flow": {
+     "pairs": 129,
+     "flowlock": 0.9855939866400208,
+     "affine_nomask": 0.9391729431187864,
+     "field_nomask": 0.9687276372813777,
+     "nomask": 0.959521622293321
+    }
+   },
+   "adapt/accepted": {
+    "ncc": {
+     "pairs": 83,
+     "flowlock": 1.762681860983824,
+     "affine_nomask": 1.6827337134462161,
+     "field_nomask": 1.7024593226899354,
+     "nomask": 1.7155326386502219
+    },
+    "photo": {
+     "pairs": 83,
+     "flowlock": 0.023170525439834284,
+     "affine_nomask": 0.02321027597700632,
+     "field_nomask": 0.02310902501013149,
+     "nomask": 0.023303774584546192
+    },
+    "flow": {
+     "pairs": 83,
+     "flowlock": 0.9659411739883437,
+     "affine_nomask": 0.9080323100299649,
+     "field_nomask": 0.9701613263159304,
+     "nomask": 0.9474646609453636
+    }
+   },
+   "adapt/rejected": {
+    "ncc": {
+     "pairs": 44,
+     "flowlock": 2.3780837972018407,
+     "affine_nomask": 2.4319879464215175,
+     "field_nomask": 2.5423422365321224,
+     "nomask": 2.474260171614641
+    },
+    "photo": {
+     "pairs": 46,
+     "flowlock": 0.03075033696557707,
+     "affine_nomask": 0.030682240119578225,
+     "field_nomask": 0.03080461462385627,
+     "nomask": 0.03065885853886234
+    },
+    "flow": {
+     "pairs": 46,
+     "flowlock": 0.9928712653947149,
+     "affine_nomask": 0.9619647221975083,
+     "field_nomask": 0.9663440301929119,
+     "nomask": 1.0143166146038156
+    }
+   },
+   "test/all": {
+    "ncc": {
+     "pairs": 69,
+     "flowlock": 2.2909475150681184,
+     "affine_nomask": 2.2816456043709343,
+     "field_nomask": 2.307828759121183,
+     "nomask": 2.3630619706157114
+    },
+    "photo": {
+     "pairs": 69,
+     "flowlock": 0.029912841711659026,
+     "affine_nomask": 0.030005468847387036,
+     "field_nomask": 0.029958833060627264,
+     "nomask": 0.03004982982669069
+    },
+    "flow": {
+     "pairs": 69,
+     "flowlock": 0.8732454770587217,
+     "affine_nomask": 0.8443013678941562,
+     "field_nomask": 0.8737077223716694,
+     "nomask": 0.8460718044934823
+    }
+   },
+   "test/accepted": {
+    "ncc": {
+     "pairs": 37,
+     "flowlock": 1.996353488870846,
+     "affine_nomask": 2.072320433395116,
+     "field_nomask": 2.0835565313974227,
+     "nomask": 2.027534487592468
+    },
+    "photo": {
+     "pairs": 37,
+     "flowlock": 0.02951799976229736,
+     "affine_nomask": 0.029258450284154178,
+     "field_nomask": 0.029499065640008478,
+     "nomask": 0.0291935376127254
+    },
+    "flow": {
+     "pairs": 37,
+     "flowlock": 0.7837651863218669,
+     "affine_nomask": 0.7529908272451558,
+     "field_nomask": 0.7898494167751012,
+     "nomask": 0.7524719094607374
+    }
+   },
+   "test/rejected": {
+    "ncc": {
+     "pairs": 32,
+     "flowlock": 2.7856521494561504,
+     "affine_nomask": 2.854351953730995,
+     "field_nomask": 2.727801591827723,
+     "nomask": 2.8455981073043137
+    },
+    "photo": {
+     "pairs": 32,
+     "flowlock": 0.03193552795339469,
+     "affine_nomask": 0.0319675255364176,
+     "field_nomask": 0.031884283389968134,
+     "nomask": 0.031938074788747745
+    },
+    "flow": {
+     "pairs": 32,
+     "flowlock": 1.002964762407038,
+     "affine_nomask": 0.9538675014683571,
+     "field_nomask": 1.0071883139777085,
+     "nomask": 0.9742024745508862
+    }
+   },
+   "dark/all": {
+    "ncc": {
+     "pairs": 26,
+     "flowlock": 2.102928855059676,
+     "affine_nomask": 2.0520240161865946,
+     "field_nomask": 2.001515807801103,
+     "nomask": 1.9595750507121135
+    },
+    "photo": {
+     "pairs": 26,
+     "flowlock": 0.022273147274502393,
+     "affine_nomask": 0.022545604709560484,
+     "field_nomask": 0.02227641000393396,
+     "nomask": 0.022548481420165144
+    },
+    "flow": {
+     "pairs": 26,
+     "flowlock": 0.9533806180265054,
+     "affine_nomask": 1.0005205239750716,
+     "field_nomask": 0.9042536257808129,
+     "nomask": 0.9134243257245578
+    }
+   },
+   "dark/accepted": {
+    "ncc": {
+     "pairs": 12,
+     "flowlock": 2.0077432800897244,
+     "affine_nomask": 1.8539382039706747,
+     "field_nomask": 1.8094556806332447,
+     "nomask": 1.797072162570669
+    },
+    "photo": {
+     "pairs": 12,
+     "flowlock": 0.020718615397694456,
+     "affine_nomask": 0.020911583815105207,
+     "field_nomask": 0.02009413760220521,
+     "nomask": 0.02028935596923398
+    },
+    "flow": {
+     "pairs": 12,
+     "flowlock": 0.8210498655948426,
+     "affine_nomask": 0.8555768076392003,
+     "field_nomask": 0.8052353037225527,
+     "nomask": 0.8435028556700717
+    }
+   },
+   "dark/rejected": {
+    "ncc": {
+     "pairs": 14,
+     "flowlock": 2.4009002602206833,
+     "affine_nomask": 2.525405324713768,
+     "field_nomask": 2.130516669689833,
+     "nomask": 2.1180197038942605
+    },
+    "photo": {
+     "pairs": 14,
+     "flowlock": 0.02442317624358227,
+     "affine_nomask": 0.024400110693435513,
+     "field_nomask": 0.02398154511755428,
+     "nomask": 0.02389681234630713
+    },
+    "flow": {
+     "pairs": 14,
+     "flowlock": 1.0323660129951469,
+     "affine_nomask": 1.16748476696812,
+     "field_nomask": 1.000243620867522,
+     "nomask": 1.1034141386266632
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,8 @@
+{
+  "description": "flowlock settings (scripts/stabilize_flow.py). cuts: thresholds sit in the middle of the gaps seen on the Mickey roll (cut pairs: reliable flow <= 0.001, gradient correlation <= 0.26; other pairs >= 0.036 and >= 0.44); re-check them on a new roll. affine/local: pixel values at the native frame size. path: all thresholds are fractions of the frame diagonal.",
+  "cuts": {"max_reliable_fraction": 0.02, "max_gradient_correlation": 0.35, "downsample": 4},
+  "affine": {"grid_stride": 2, "ransac_px": 1.5, "min_inliers": 500, "max_det_dev": 0.05, "max_rot_deg": 3.0},
+  "path": {"scale": 0.5, "lags": [1, 2, 4, 8, 16, 32, 64], "interior": 0.06, "grid": 6, "texture_keep": 0.5, "fb_tol": 0.0015, "ransac": 0.0015, "min_points": 40, "min_inlier_frac": 0.3, "max_points": 300, "huber": 0.002, "prior": 1e-06, "iterations": 5},
+  "local": {"grid_stride": 2, "max_shift": 24.0, "consensus_px": 6.0, "min_points": 200, "min_span": 0.2, "bandwidth": 120.0, "max_total_shift": 64.0, "rho": 0.9, "save_stride": 4},
+  "padding": {"safety_px": 30, "round_to": 10}
+}

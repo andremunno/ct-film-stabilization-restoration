@@ -1,0 +1,15 @@
+# External libraries of the package (same list as pyproject.toml, which `pip install -e .` uses).
+numpy>=1.26
+scipy>=1.11
+scikit-image>=0.22
+opencv-python-headless>=4.10
+imageio>=2.34
+imageio-ffmpeg>=0.5
+matplotlib>=3.8
+pillow>=10
+tifffile>=2024.1
+zarr>=2.16
+imagecodecs
+# Tests
+pytest>=7
+# Restoration (MambaOFR): torch>=2.3 and pyyaml>=6; its full GPU environment is made by scripts/restoration/kuma/setup_env.sh

@@ -1,0 +1,1 @@
+{"patch_size":96,"search_radius":32,"step":64,"image_sigma":4.0,"peak":0.8,"max_shift":24.0,"min_patches":12,"consensus_px":6.0,"bandwidth":120.0,"max_total_shift":64.0}

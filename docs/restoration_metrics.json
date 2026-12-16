@@ -1,0 +1,375 @@
+{
+ "description": "scripts/restoration/roll_metrics.py on the restitched Mickey roll (228 frames, 3 shots), Dec 2026. Names: network_flow-at-inference; 90k = trained with RAFT on REDS, ft_* = fine-tuned 16k iterations from it. Means over frames; comparisons a:b are paired Wilcoxon tests on per-frame values. Measured inside the picture only (metrics.PICTURE); until 15 Dec the film edge was included, and most of the advantage of TV-L1 on defects was there.",
+ "summary": {
+  "input": {
+   "defects_left": 5.743,
+   "static_change": 8.7428,
+   "flicker": 7.8178,
+   "sharpness": 398.0956,
+   "level": 142.1842
+  },
+  "90k_raft": {
+   "defects_left": 0.4333,
+   "static_change": 2.9906,
+   "flicker": 2.2299,
+   "sharpness": 514.4021,
+   "level": 142.6877,
+   "ink_faded_pct": 5.75
+  },
+  "90k_tvl1": {
+   "defects_left": 0.403,
+   "static_change": 2.9304,
+   "flicker": 2.1522,
+   "sharpness": 475.1821,
+   "level": 142.7858,
+   "ink_faded_pct": 16.14
+  },
+  "ft_raft_raft": {
+   "defects_left": 0.3841,
+   "static_change": 3.0386,
+   "flicker": 1.9053,
+   "sharpness": 509.9478,
+   "level": 137.723,
+   "ink_faded_pct": 6.44
+  },
+  "ft_raft_tvl1": {
+   "defects_left": 0.356,
+   "static_change": 3.056,
+   "flicker": 1.8357,
+   "sharpness": 493.2192,
+   "level": 137.887,
+   "ink_faded_pct": 15.68
+  },
+  "ft_tvl1_raft": {
+   "defects_left": 0.529,
+   "static_change": 3.778,
+   "flicker": 2.059,
+   "sharpness": 511,
+   "level": 142.3,
+   "ink_faded_pct": 3.83
+  },
+  "ft_tvl1_tvl1": {
+   "defects_left": 0.5204,
+   "static_change": 3.8042,
+   "flicker": 2.0369,
+   "sharpness": 511.8333,
+   "level": 142.0596,
+   "ink_faded_pct": 7.05
+  },
+  "ft_decoys_tvl1": {
+   "defects_left": 0.4127,
+   "static_change": 3.3016,
+   "flicker": 2.0615,
+   "sharpness": 452.6264,
+   "level": 135.2883,
+   "ink_faded_pct": 8.75
+  }
+ },
+ "comparisons": {
+  "90k_tvl1:90k_raft": {
+   "defects_left": {
+    "mean_difference": -0.0304,
+    "lower_in": 72,
+    "frames": 222,
+    "wilcoxon_p": 0.00085
+   },
+   "static_change": {
+    "mean_difference": -0.0602,
+    "lower_in": 98,
+    "frames": 222,
+    "wilcoxon_p": 0.95
+   },
+   "flicker": {
+    "mean_difference": -0.0777,
+    "lower_in": 116,
+    "frames": 225,
+    "wilcoxon_p": 0.18
+   }
+  },
+  "ft_raft_tvl1:ft_raft_raft": {
+   "defects_left": {
+    "mean_difference": -0.0281,
+    "lower_in": 63,
+    "frames": 222,
+    "wilcoxon_p": 9.6e-05
+   },
+   "static_change": {
+    "mean_difference": 0.0174,
+    "lower_in": 84,
+    "frames": 222,
+    "wilcoxon_p": 0.039
+   },
+   "flicker": {
+    "mean_difference": -0.0696,
+    "lower_in": 122,
+    "frames": 225,
+    "wilcoxon_p": 0.039
+   }
+  },
+  "ft_raft_raft:90k_raft": {
+   "defects_left": {
+    "mean_difference": -0.0492,
+    "lower_in": 189,
+    "frames": 222,
+    "wilcoxon_p": 6.9e-25
+   },
+   "static_change": {
+    "mean_difference": 0.048,
+    "lower_in": 131,
+    "frames": 222,
+    "wilcoxon_p": 0.17
+   },
+   "flicker": {
+    "mean_difference": -0.3246,
+    "lower_in": 143,
+    "frames": 225,
+    "wilcoxon_p": 5.6e-07
+   }
+  },
+  "ft_raft_tvl1:90k_tvl1": {
+   "defects_left": {
+    "mean_difference": -0.0469,
+    "lower_in": 189,
+    "frames": 222,
+    "wilcoxon_p": 1.7e-25
+   },
+   "static_change": {
+    "mean_difference": 0.1256,
+    "lower_in": 111,
+    "frames": 222,
+    "wilcoxon_p": 0.2
+   },
+   "flicker": {
+    "mean_difference": -0.3165,
+    "lower_in": 140,
+    "frames": 225,
+    "wilcoxon_p": 1.7e-08
+   }
+  },
+  "ft_raft_tvl1:90k_raft": {
+   "defects_left": {
+    "mean_difference": -0.0773,
+    "lower_in": 140,
+    "frames": 222,
+    "wilcoxon_p": 1.4e-07
+   },
+   "static_change": {
+    "mean_difference": 0.0654,
+    "lower_in": 118,
+    "frames": 222,
+    "wilcoxon_p": 0.56
+   },
+   "flicker": {
+    "mean_difference": -0.3943,
+    "lower_in": 147,
+    "frames": 225,
+    "wilcoxon_p": 1.3e-08
+   }
+  },
+  "ft_raft_tvl1:ft_tvl1_tvl1": {
+   "defects_left": {
+    "mean_difference": -0.1643,
+    "lower_in": 217,
+    "frames": 222,
+    "wilcoxon_p": 9.3e-37
+   },
+   "static_change": {
+    "mean_difference": -0.7482,
+    "lower_in": 206,
+    "frames": 222,
+    "wilcoxon_p": 2.5e-32
+   },
+   "flicker": {
+    "mean_difference": -0.2012,
+    "lower_in": 130,
+    "frames": 225,
+    "wilcoxon_p": 0.0029
+   }
+  },
+  "ft_tvl1_tvl1:ft_raft_raft": {
+   "defects_left": {
+    "mean_difference": 0.1362,
+    "lower_in": 24,
+    "frames": 222,
+    "wilcoxon_p": 1.2e-24
+   },
+   "static_change": {
+    "mean_difference": 0.7655,
+    "lower_in": 27,
+    "frames": 222,
+    "wilcoxon_p": 6.8e-30
+   },
+   "flicker": {
+    "mean_difference": 0.1315,
+    "lower_in": 100,
+    "frames": 225,
+    "wilcoxon_p": 0.18
+   }
+  },
+  "ft_decoys_tvl1:ft_raft_tvl1": {
+   "defects_left": {
+    "mean_difference": 0.0566,
+    "lower_in": 18,
+    "frames": 222,
+    "wilcoxon_p": 3.6e-34
+   },
+   "static_change": {
+    "mean_difference": 0.2456,
+    "lower_in": 42,
+    "frames": 222,
+    "wilcoxon_p": 4.4e-24
+   },
+   "flicker": {
+    "mean_difference": 0.2259,
+    "lower_in": 93,
+    "frames": 225,
+    "wilcoxon_p": 0.00019
+   }
+  },
+  "ft_tvl1_tvl1:ft_tvl1_raft": {
+   "defects_left": {
+    "mean_difference": -0.009,
+    "lower_in": 64,
+    "frames": 222,
+    "wilcoxon_p": 1.6e-05
+   },
+   "static_change": {
+    "mean_difference": 0.026,
+    "lower_in": 101,
+    "frames": 222,
+    "wilcoxon_p": 0.42
+   },
+   "flicker": {
+    "mean_difference": -0.022,
+    "lower_in": 119,
+    "frames": 225,
+    "wilcoxon_p": 0.41
+   }
+  },
+  "ft_tvl1_raft:ft_raft_raft": {
+   "defects_left": {
+    "mean_difference": 0.145,
+    "lower_in": 9,
+    "frames": 222,
+    "wilcoxon_p": 9e-33
+   },
+   "static_change": {
+    "mean_difference": 0.739,
+    "lower_in": 14,
+    "frames": 222,
+    "wilcoxon_p": 7.5e-33
+   },
+   "flicker": {
+    "mean_difference": 0.154,
+    "lower_in": 98,
+    "frames": 225,
+    "wilcoxon_p": 0.044
+   }
+  }
+ },
+ "real_marks_contrast_kept": {
+  "description": "scripts/restoration/roll_marks.py",
+  "columns": [
+   "90k_raft",
+   "90k_tvl1",
+   "ft_raft_raft",
+   "ft_raft_tvl1",
+   "ft_tvl1_tvl1",
+   "ft_decoys_tvl1"
+  ],
+  "star A, frame 46": [
+   0.66,
+   0.65,
+   0.52,
+   0.23,
+   0.82,
+   0.69
+  ],
+  "star A, frame 47 (still)": [
+   0.98,
+   0.33,
+   0.77,
+   0.04,
+   0.89,
+   0.35
+  ],
+  "star A, frame 48 (flying)": [
+   0.34,
+   0.01,
+   0.83,
+   0.0,
+   -0.01,
+   0.0
+  ],
+  "star A, frame 49 (flying)": [
+   0.82,
+   0.02,
+   0.76,
+   -0.02,
+   -0.05,
+   -0.01
+  ],
+  "star B, frame 46": [
+   1.15,
+   1.2,
+   0.94,
+   1.02,
+   1.24,
+   1.07
+  ],
+  "star B, frame 47": [
+   0.94,
+   0.95,
+   0.84,
+   0.86,
+   0.93,
+   0.86
+  ],
+  "action lines 132-138": [
+   0.29,
+   0.26,
+   0.37,
+   0.35,
+   0.38,
+   0.38
+  ]
+ },
+ "ink_faded_tests": {
+  "description": "paired Wilcoxon on the faded share, 180 frames with at least 200 px of moving ink; pixels whose exposure is off by more than 25 % are left out (corrected on 15 Dec: before, dark frames counted as faded ink)",
+  "90k_raft:90k_tvl1": 2.9e-08,
+  "ft_raft_raft:ft_raft_tvl1": 1.6e-06,
+  "ft_tvl1_tvl1:ft_raft_tvl1": 2.1e-15,
+  "ft_decoys_tvl1:ft_raft_tvl1": 7.2e-22
+ },
+ "ink_faded_by_support": {
+  "description": "% of moving ink faded: ink that is in neither neighbouring frame at that place / in one of them",
+  "90k_raft": [
+   19.2,
+   4.4
+  ],
+  "90k_tvl1": [
+   51.1,
+   12.7
+  ],
+  "ft_raft_raft": [
+   18.9,
+   5.2
+  ],
+  "ft_raft_tvl1": [
+   45.7,
+   12.7
+  ],
+  "ft_tvl1_tvl1": [
+   29.8,
+   4.8
+  ],
+  "ft_decoys_tvl1": [
+   31.9,
+   6.4
+  ],
+  "ft_tvl1_raft": [
+   13.1,
+   2.9
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "description": "NCC affine baseline. NCC settings reused; affine threshold/support checked on adaptation pairs 10,50,100 only; frozen before held-out evaluation.",
+  "ncc": {
+    "patch_size": 96,
+    "search_radius": 24,
+    "step": 64,
+    "sigma": 4.0,
+    "change_threshold": 0.25,
+    "peak": 0.8,
+    "min_patches": 10,
+    "ransac_threshold": 3.0,
+    "min_inlier_fraction": 0.4,
+    "min_span_fraction": 0.2,
+    "max_linear_deviation": 0.05,
+    "max_corner_displacement": 64.0
+  },
+  "trajectory_sigma": 5.0,
+  "target_mode": "smoothed",
+  "rejected_pair_handling": "continuous",
+  "scene_cuts_after": [129, 199, 216],
+  "ignore_character_masks_from_pair": 205
+}
+
